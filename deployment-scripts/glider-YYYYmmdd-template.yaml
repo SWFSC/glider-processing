@@ -1,0 +1,18 @@
+deployment_name: "amlr08-20220513"
+mode: "delayed"  # "delayed" or "rt"
+write_nc: true
+sci_use_m_depth: false
+prof_args: {}
+adjustments_file: null  # Optional path to a deployment adjustments .py file
+region: "standard"  # "standard" or "antarctic"
+steps:
+  - generate_timeseries
+  # - sync_sfmc
+  # - correct_flbbcd_cdom
+  # - adjust_datasets
+  # - run_qartod
+  # - generate_gridded
+  # - run_active_acoustics
+  # - run_imagery
+  # - generate_plots
+  # - export_ngdac_profiles
