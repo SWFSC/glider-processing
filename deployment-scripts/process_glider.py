@@ -323,6 +323,7 @@ def run_active_acoustics(state: PipelineState) -> PipelineState:
     tssci = xr.load_dataset(state.outname_dict["outname_tssci"])
     aa_paths = paths.get_path_aa(
         state.config.deployment_name,
+        state.config.mode,
         home_path=state.home_path,
     )
     aa.ancillary_echoview(tssci, aa_paths)
