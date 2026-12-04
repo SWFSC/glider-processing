@@ -28,7 +28,7 @@ class DeploymentConfig:
     Attributes:
         deployment_name: Unique identifier for the deployment
             (for example, ``"amlr08-20220513"``).
-        mode: Processing mode, either ``"delayed"`` or ``"rt"``.
+        mode: Processing mode, currently only ``"rt"``.
         write_nc: Whether to write output NetCDF files.
         sci_use_m_depth: Whether to use ``m_depth`` for science depth.
         prof_args: Optional keyword arguments passed to profile-finding
@@ -40,7 +40,7 @@ class DeploymentConfig:
     """
 
     deployment_name: str
-    mode: Literal["delayed", "rt"] = "delayed"
+    mode: Literal["rt"] = "rt"
     write_nc: bool = True
     sci_use_m_depth: bool = False
     prof_args: dict[str, Any] = field(default_factory=dict)
@@ -51,8 +51,8 @@ class DeploymentConfig:
     def __post_init__(self) -> None:
         if not self.deployment_name.strip():
             raise ValueError("deployment_name must be a non-empty string")
-        if self.mode not in ("delayed", "rt"):
-            raise ValueError(f"mode must be 'delayed' or 'rt', got {self.mode!r}")
+        if self.mode != "rt":
+            raise ValueError(f"mode must be 'rt', got {self.mode!r}")
         if self.region not in ("standard", "antarctic"):
             raise ValueError(
                 f"region must be 'standard' or 'antarctic', got {self.region!r}"
@@ -207,7 +207,7 @@ def generate_timeseries(state: PipelineState) -> PipelineState:
 
 
 def sync_sfmc(state: PipelineState) -> PipelineState:
-    """Rsync near-real-time files from SFMC to GCP when in ``rt`` mode.
+    """Rsync near-real-time files from SFMC to GCP.
 
     Args:
         state: Current immutable pipeline state.
@@ -215,7 +215,7 @@ def sync_sfmc(state: PipelineState) -> PipelineState:
     Returns:
         Unchanged ``PipelineState``.
     """
-    if state.config.write_nc and state.config.mode == "rt":
+    if state.config.write_nc:
         logger.info("Rsyncing nrt files from SFMC to GCP---------------------")
         rt.sync_sfmc_deployment(
             deployment_name=state.config.deployment_name,
@@ -323,7 +323,6 @@ def run_active_acoustics(state: PipelineState) -> PipelineState:
     tssci = xr.load_dataset(state.outname_dict["outname_tssci"])
     aa_paths = paths.get_path_aa(
         state.config.deployment_name,
-        state.config.mode,
         home_path=state.home_path,
     )
     aa.ancillary_echoview(tssci, aa_paths)
@@ -399,14 +398,11 @@ def export_ngdac_profiles(state: PipelineState) -> PipelineState:
             force=True,
         )
 
-        if state.config.mode == "rt":
-            logger.info(
-                "Syncing profile netCDF files to NGDAC---------------------"
-            )
-            pipeline.sync_to_ngdac(
-                local_dir=state.glider_paths["ngdacdir"],
-                dry_run=True,
-            )
+        logger.info("Syncing profile netCDF files to NGDAC---------------------")
+        pipeline.sync_to_ngdac(
+            local_dir=state.glider_paths["ngdacdir"],
+            dry_run=True,
+        )
     return state
 
 
