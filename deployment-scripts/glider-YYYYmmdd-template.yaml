@@ -7,12 +7,12 @@ adjustments_file: null  # Optional path to a deployment adjustments .py file
 region: "standard"  # "standard" or "antarctic"
 steps:
   - generate_timeseries
-  # - sync_sfmc
+  - sync_sfmc
   # - correct_flbbcd_cdom
   # - adjust_datasets
-  # - run_qartod
-  # - generate_gridded
+  - run_qartod
+  - generate_gridded
   # - run_active_acoustics
   # - run_imagery
-  # - generate_plots
-  # - export_ngdac_profiles
+  - generate_plots
+  - export_ngdac_profiles
