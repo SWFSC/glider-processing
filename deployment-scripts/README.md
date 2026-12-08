@@ -27,7 +27,7 @@ A deployment run consists of up to two files in your year folder (for example,
 
 1. Copy [glider-YYYYmmdd-template.yaml](./glider-YYYYmmdd-template.yaml) into
    the appropriate year folder (for example,
-   `deployment-scripts/2026/amlr08-20260321-delayed.yaml`).
+   `deployment-scripts/2026/amlr08-20260321.yaml`).
 2. Fill in `deployment_name` and `mode`, and adjust any other settings (see the
    [Configuration Reference](#configuration-reference) below).
 3. Under `steps`, uncomment the steps you want to run, in the order you want
@@ -37,7 +37,7 @@ Example config:
 
 ```yaml
 deployment_name: "amlr08-20260321"
-mode: "delayed"
+mode: "rt"
 write_nc: true
 sci_use_m_depth: false
 prof_args: {}
@@ -77,7 +77,7 @@ the mounted logs bucket (named `<your-config-name>.log`).
 | Field | Type / Values | Default | Description |
 | --- | --- | --- | --- |
 | `deployment_name` | Non-empty string | *(required)* | Deployment ID, such as `"amlr08-20220513"`. |
-| `mode` | `"delayed"` or `"rt"` | `"delayed"` | `"delayed"` for recovered data; `"rt"` for near-real-time data. |
+| `mode` | `"rt"` (only) | `"rt"` | Currently only supports near-real-time processing. |
 | `write_nc` | `true` or `false` | `true` | Whether to write NetCDF output files. Set `false` for dry runs or to re-run downstream products (such as plots) using existing files. |
 | `sci_use_m_depth` | `true` or `false` | `false` | Whether to use `m_depth` instead of CTD-calculated depth for science data. |
 | `prof_args` | Mapping (`{}`) | `{}` | Optional named settings passed to profile detection. |
@@ -93,7 +93,7 @@ Steps run in the exact order listed under `steps` in your `.yaml` file.
 
 | Step Name | What It Does | When to Include |
 | --- | --- | --- |
-| `sync_sfmc` | Syncs near-real-time files from SFMC to GCP. | Only in `"rt"` mode when `write_nc` is `true`. |
+| `sync_sfmc` | Syncs near-real-time files from SFMC to GCP. | When `write_nc` is `true`. |
 | `generate_timeseries` | Builds raw, engineering, and science timeseries NetCDF files. | Standard first step for processing deployment data. |
 | `correct_flbbcd_cdom` | Recalculates FLBBCD values and corrects CDOM. | Only when sensor corrections are needed (`write_nc: true`). |
 | `adjust_datasets` | Runs your custom `adjustments_file`, if configured. | After reviewing timeseries outputs, when manual edits are needed. |
@@ -102,7 +102,7 @@ Steps run in the exact order listed under `steps` in your `.yaml` file.
 | `run_active_acoustics` | Generates active acoustics ancillary products. | Deployments with active acoustics data. |
 | `run_imagery` | Mounts imagery metadata and builds imagery timeseries products. | Deployments with camera/imagery data. |
 | `generate_plots` | Generates standard or Antarctic deployment plots. | After timeseries and gridded files exist. |
-| `export_ngdac_profiles` | Creates IOOS NGDAC profile NetCDFs (and syncs if in `"rt"` mode). | When preparing profile files for IOOS NGDAC submission. |
+| `export_ngdac_profiles` | Creates IOOS NGDAC profile NetCDFs. | When preparing profile files for IOOS NGDAC submission. |
 
 > **Tip:** To re-run only a later step (for example, `generate_plots`) without
 > regenerating NetCDF files, set `write_nc: false` or list only `generate_plots`

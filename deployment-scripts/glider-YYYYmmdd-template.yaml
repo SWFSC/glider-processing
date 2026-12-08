@@ -1,5 +1,5 @@
 deployment_name: "amlr08-20220513"
-mode: "delayed"  # "delayed" or "rt"
+mode: "rt"  # Only supports "rt" mode
 write_nc: true
 sci_use_m_depth: false
 prof_args: {}
