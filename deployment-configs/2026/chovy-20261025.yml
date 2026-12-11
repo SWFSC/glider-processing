@@ -59,7 +59,7 @@ metadata:
     \ modify El Ni\xF1o impacts, verify ocean models, and inform dynamic ocean management\
     \ frameworks."
   transmission_system: IRIDIUM
-  wmo_id: ' '
+  wmo_id: '8901248'
 glider_devices:
   instrument_ctd:
     _FillValue: -999

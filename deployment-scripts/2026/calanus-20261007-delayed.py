@@ -87,14 +87,6 @@ if __name__ == "__main__":
         logger.info("Correcting profile_index for raw, eng, and sci datasets")
         tsraw = prof.get_fill_profiles(tsraw, "time", "m_depth", prof_args)
 
-        # # Adjust profile index
-        # logger.info("Correcting profile_index for raw, eng, and sci datasets")
-
-        # tsraw["profile_index"].loc[
-        #     {"time": slice("2026-10-11 06:48:57", "2026-10-11 07:03:43")}
-        # ] = 172.5
-        # tsraw["profile_index"][tsraw["profile_index"] > 172.5] -= 1
-
         pipeline.complete_profile_correction(
             tsraw=tsraw,
             tseng=xr.load_dataset(outname_dict_ts["outname_tseng"]),

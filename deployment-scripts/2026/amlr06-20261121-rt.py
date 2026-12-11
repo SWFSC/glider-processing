@@ -59,15 +59,29 @@ if __name__ == "__main__":
         )
 
     # --- TEMPORARY: Ignore corrupted files from read-only bucket ---
+    # import tempfile
+    # bad_files = {"01740001.tbd", "01830006.tbd", "01830008.tbd", "1830006.tbd", "1830008.tbd"}
+    # tmp_bin_dir = Path(tempfile.mkdtemp(prefix="glider_rt_test_"))
+
+    # for k, v in glider_paths.items():
+    #     if isinstance(v, (str, Path)) and str(v).rstrip("/").endswith("binary/rt"):
+    #         for f in Path(v).iterdir():
+    #             if f.name not in bad_files:
+    #                 (tmp_bin_dir / f.name).symlink_to(f)
+    #         glider_paths[k] = tmp_bin_dir if isinstance(v, Path) else str(tmp_bin_dir)
+    #         logger.warning("TEMP TEST: Using filtered binary dir %s", tmp_bin_dir)
+    # --- TEMPORARY: Ignore incomplete 018* .sbd/.tbd files from read-only bucket ---
     import tempfile
-    bad_files = {"01740001.tbd", "01830006.tbd", "01830008.tbd", "1830006.tbd", "1830008.tbd"}
     tmp_bin_dir = Path(tempfile.mkdtemp(prefix="glider_rt_test_"))
 
     for k, v in glider_paths.items():
         if isinstance(v, (str, Path)) and str(v).rstrip("/").endswith("binary/rt"):
             for f in Path(v).iterdir():
-                if f.name not in bad_files:
-                    (tmp_bin_dir / f.name).symlink_to(f)
+                if f.name.startswith("018") and f.suffix.lower() in {".sbd", ".tbd"}:
+                    continue
+                target = tmp_bin_dir / f.name
+                if not target.exists():
+                    target.symlink_to(f)
             glider_paths[k] = tmp_bin_dir if isinstance(v, Path) else str(tmp_bin_dir)
             logger.warning("TEMP TEST: Using filtered binary dir %s", tmp_bin_dir)
 

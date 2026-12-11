@@ -2,10 +2,14 @@ metadata:
   Metadata_Conventions: Unidata Dataset Discovery v1.0, COARDS, CF-1.8
   acknowledgement: This work was supported by funding from NOAA Fisheries, SWFSC.
   comment: ' '
-  contributor_name: Christian Reiss, George Watters, Jennifer Walsh, Anthony Cossio,
-    Tegan Murray, Samuel Woodman
-  contributor_role: Principal Investigator, Principal Investigator, Glider Pilot,
-    Glider Pilot, Glider Pilot, Data Manager
+  contributor_name: Ryan Rykaczewski, Steven Bograd, Noelle Bowlin, Michael Jacox,
+    Douglas Krause, Andrew Leising, Eric Bjorkstedt, Heidi Taylor, Jennifer Walsh,
+    Anthony Cossio, Greta O'Dea, Tegan Murray, Kourtney Burger, Cara Wilson, Jacob
+    Partida, Samuel Woodman
+  contributor_role: Principal Investigator, Principal Investigator, Principal Investigator,
+    Principal Investigator, Principal Investigator, Principal Investigator, Principal
+    Investigator, Program Lead, Glider Pilot, Glider Pilot, Glider Pilot, Glider Pilot,
+    Glider Pilot/Data Manager, Glider Pilot, Glider Pilot, Data Manager
   creator_email: swfsc.gliderdata@noaa.gov
   creator_name: NOAA SWFSC Ecosystem Science Division Glider Team
   creator_url: https://www.fisheries.noaa.gov/about/southwest-fisheries-science-center
@@ -32,7 +36,7 @@ metadata:
   naming_authority: gov.noaa.fisheries
   os_version: '11.08'
   platform_type: Slocum Glider
-  project: ENSO 26/27
+  project: ENSO Monitoring 2026-27 in the California Current
   publisher_email: swfsc.gliderdata@noaa.gov
   publisher_name: NOAA SWFSC Ecosystem Science Division Glider Team
   publisher_url: https://www.fisheries.noaa.gov/about/southwest-fisheries-science-center
@@ -40,10 +44,22 @@ metadata:
     https://github.com/SWFSC/esdglider
   sea_name: Coastal Waters of California
   source: Observational data from a profiling glider
-  start_date: <start date>
-  summary: <summary>
+  standard_name_vocabulary: CF Standard Name Table v72
+  start_date: 2026-12-03 14:50
+  summary: "This glider was deployed as the sixth of several month-long deployments\
+    \ as part of a targeted sampling program to monitor the evolution and ecosystem\
+    \ impacts of a predicted \"very strong\" El Ni\xF1o. It was deployed along the\
+    \ Trinidad Head Line starting in early December, and future deployments will continue\
+    \ through spring 2027. The glider continuously sampled a line transect out to\
+    \ approximately 100 km and to depths of 500 meters. Science sensors included a\
+    \ shadowgraph for high-resolution plankton imaging, a CTD, an optical sensor (ECO\
+    \ Puck) for chlorophyll, backscatter, and colored dissolved organic matter measurements,\
+    \ and an oxygen sensor. Data from this deployment will be used to fill spatial\
+    \ and temporal gaps between scheduled ship surveys, assess how marine heatwaves\
+    \ modify El Ni\xF1o impacts, verify ocean models, and inform dynamic ocean management\
+    \ frameworks."
   transmission_system: IRIDIUM
-  wmo_id: ' '
+  wmo_id: '8901248'
 glider_devices:
   instrument_ctd:
     _FillValue: -999

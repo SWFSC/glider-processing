@@ -46,7 +46,7 @@ metadata:
     sensor (Nortek) for estimating the biomass of Antarctic krill in important predator
     foraging areas and fishing areas.
   transmission_system: IRIDIUM
-  wmo_id: ' '
+  wmo_id: '8901254'
 glider_devices:
   instrument_ctd:
     _FillValue: -999
